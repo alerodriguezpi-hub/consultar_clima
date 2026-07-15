@@ -1,4 +1,3 @@
-<!-- src/App.vue -->
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { WeatherData } from './types/weather'
@@ -43,7 +42,7 @@ const fetchWeather = async () => {
 <template>
   <main class="app-container">
     <header class="app-header">
-      <h1>🌤️ WeatherApp</h1>
+      <h1>Consultar Clima</h1>
     </header>
     
     <div class="search-section">
@@ -60,22 +59,17 @@ const fetchWeather = async () => {
 
     <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
 
-    <!-- Panel del Clima -->
     <div v-if="weather" class="weather-dashboard">
-      <!-- Botón de actualización integrado en la esquina superior derecha -->
       <div class="dashboard-header">
         <button class="refresh-btn" @click="fetchWeather" :disabled="isLoading">
           🔄 {{ isLoading ? 'Actualizando...' : 'Actualizar clima' }}
         </button>
       </div>
 
-      <!-- Componente Clima Actual -->
       <CurrentWeather 
         :current="weather.currentConditions" 
         :location="weather.resolvedAddress" 
       />
-
-      <!-- Componente Línea de Tiempo (horas de hoy) -->
       <WeatherTimeline 
         v-if="weather.days && weather.days[0]"
         :hours="weather.days[0].hours" 

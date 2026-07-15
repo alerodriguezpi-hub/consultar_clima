@@ -1,4 +1,4 @@
-<!-- src/components/WeatherTimeline.vue -->
+
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { WeatherHour } from '../types/weather'
@@ -7,7 +7,6 @@ const props = defineProps<{
   hours: WeatherHour[]
 }>()
 
-// Recorta la hora de "13:00:00" a "13:00" para que quepa en la interfaz
 const formatHour = (timeStr: string) => {
   return timeStr.slice(0, 5)
 }

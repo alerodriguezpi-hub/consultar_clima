@@ -8,13 +8,13 @@ const props = defineProps<{
   location: string
 }>()
 
-// Selector de emojis simple basado en el estado del clima
+
 const weatherIcon = computed(() => {
   const cond = props.current.conditions.toLowerCase()
-  if (cond.includes('lluvia') || cond.includes('rain') || cond.includes('llovizna')) return '🌧️'
-  if (cond.includes('nublado') || cond.includes('cloud') || cond.includes('cubierto')) return '☁️'
-  if (cond.includes('despejado') || cond.includes('clear') || cond.includes('sol')) return '☀️'
-  return '🌤️'
+  if (cond.includes('lluvia') || cond.includes('rain') || cond.includes('llovizna')) return ''
+  if (cond.includes('nublado') || cond.includes('cloud') || cond.includes('cubierto')) return ''
+  if (cond.includes('despejado') || cond.includes('clear') || cond.includes('sol')) return ''
+  return ''
 })
 </script>
 
